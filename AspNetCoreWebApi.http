@@ -1,6 +1,36 @@
 @AspNetCoreWebApi_HostAddress = http://localhost:5047
 
-GET {{AspNetCoreWebApi_HostAddress}}/weatherforecast/
+GET {{AspNetCoreWebApi_HostAddress}}/api/TodoItems
 Accept: application/json
+
+###
+
+GET {{AspNetCoreWebApi_HostAddress}}/api/TodoItems/1
+Accept: application/json
+
+###
+
+POST {{AspNetCoreWebApi_HostAddress}}/api/TodoItems
+Content-Type: application/json
+
+{
+  "name": "Walk the dog",
+  "isComplete": false
+}
+
+###
+
+PUT {{AspNetCoreWebApi_HostAddress}}/api/TodoItems/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Walk the dog",
+  "isComplete": true
+}
+
+###
+
+DELETE {{AspNetCoreWebApi_HostAddress}}/api/TodoItems/1
 
 ###

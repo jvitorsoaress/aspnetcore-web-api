@@ -1,215 +1,135 @@
-<!-- GITHUB BADGES LINK: https://shields.io/ -->
+<div align="center">
 
-# aspnetcore-web-api
+# ASP.NET Core Task API
 
-![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-5C2D91?style=for-the-badge&logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-Programming-239120?style=for-the-badge&logo=c-sharp)
-![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-Data_Access-6DB33F?style=for-the-badge)
-![JWT](https://img.shields.io/badge/Auth-JWT-black?style=for-the-badge&logo=jsonwebtokens)
-![Swagger](https://img.shields.io/badge/API-Swagger-85EA2D?style=for-the-badge&logo=swagger)
-![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker)
-![SQL Server](https://img.shields.io/badge/Database-SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver)
-![Architecture](https://img.shields.io/badge/Architecture-Clean_Architecture-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+**Task management REST API built with ASP.NET Core Web API: a study case on API fundamentals done properly.**
 
-Enterprise-style backend API built with ASP.NET Core 8 following clean architecture principles and modern backend development practices.
+[![Last commit](https://img.shields.io/github/last-commit/jvitorsoaress/aspnetcore-web-api)](https://github.com/jvitorsoaress/aspnetcore-web-api/commits/main)
+[![License](https://img.shields.io/github/license/jvitorsoaress/aspnetcore-web-api)](LICENSE)
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
 
-The project includes authentication and authorization with JWT, layered architecture, Entity Framework Core, validation, logging, Docker support, and API documentation with Swagger.
+![.NET](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-12-239120?logo=dotnet&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF%20Core-9-512BD4?logo=dotnet&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?logo=swagger&logoColor=black)
 
-Designed to simulate real-world enterprise scenarios focused on scalability, maintainability, and long-term project organization.
+</div>
 
 ---
 
 ## Overview
 
-This project demonstrates how a modern backend API can be structured in professional environments using ASP.NET Core and .NET 8.
+**Goal**: practice the core of ASP.NET Core Web API (controllers, routing, model binding, DTOs, status codes, validation and EF Core persistence) on a small but non-trivial domain.
 
-The main focus is not only exposing endpoints, but also building a maintainable, scalable, and production-oriented architecture commonly used in enterprise applications.
+**Domain**: a task manager with two entities in a one-to-many relation: a `Projeto` has many `Tarefas`. Each task has a `Status` (to do, in progress, done), a `Prioridade` and an optional due date. That is enough to cover nested routes, foreign keys, filtering by status, enum serialization and delete restrictions.
 
----
+**Starting point**: the project began from the official Microsoft `TodoItems` tutorial, which is the code you will find today. It is the base that will be evolved into the domain above.
 
-## Architecture
-
-The solution follows a layered architecture with clear separation of responsibilities.
-
-### Layers
-
-- **API Layer**
-  - Endpoints
-  - Middleware
-  - Authentication & Authorization
-  - Request/Response handling
-
-- **Application Layer**
-  - Business use cases
-  - Services
-  - DTOs
-  - Validation
-
-- **Domain Layer**
-  - Core business rules
-  - Entities
-  - Contracts and abstractions
-
-- **Infrastructure Layer**
-  - Database access
-  - External services
-  - Logging and persistence concerns
-
----
-
-## Tech Stack
-
-### Backend
-- .NET 8
-- ASP.NET Core Web API
-- C#
-
-### Architecture & Patterns
-- Clean Architecture
-- Dependency Injection
-- Repository Pattern
-- CQRS principles
-
-### Data Access
-- Entity Framework Core
-- SQL Server / PostgreSQL
-
-### Authentication & Security
-- JWT Authentication
-- Role-based Authorization
-
-### Validation & Documentation
-- FluentValidation
-- Swagger / OpenAPI
-
-### Observability
-- Serilog
-- Structured Logging
-- Global Exception Handling
-
-### DevOps & Infrastructure
-- Docker
-- Environment-based configuration
-
-### Testing
-- xUnit
-- FluentAssertions
-- Moq
+**Out of scope**: authentication, a front-end and multi-project architectures. This is intentionally a single Web API project.
 
 ---
 
 ## Features
 
-- RESTful API design
-- JWT authentication and authorization
-- Global exception handling
-- Request validation
-- Structured logging
-- Swagger API documentation
-- Environment-based configuration
-- Pagination and filtering
-- Health checks
-- Docker support
-- Clean and scalable project structure
+- [x] `TodoItems` CRUD endpoints with async EF Core calls
+- [x] DTOs instead of exposing entities (prevents over-posting of the `Secret` field)
+- [x] Swagger UI in the Development environment
+- [x] EF Core with SQLite and migrations
+- [ ] Domain entities: `Projeto` and `Tarefa` (with `Status` and `Prioridade` enums)
+- [ ] Seed data
+- [ ] Input validation and RFC 7807 `ProblemDetails` error responses
+- [ ] Business rules: unique project name, no deleting a project that still has open tasks, optimistic concurrency
+- [ ] Paging, filtering (by status/priority) and sorting on the task list
 
 ---
 
-## Key Design Decisions
+## Design Decisions
 
-- Thin controllers with separated business logic
-- Clear separation between layers
-- DTO-driven API responses
-- Dependency injection across the application
-- Focus on readability and maintainability
-- Pragmatic and scalable architecture decisions
-
----
-
-## What This Project Demonstrates
-
-- Modern ASP.NET Core backend development
-- Enterprise-style API organization
-- Scalable and maintainable architecture
-- Clean coding practices
-- Real-world backend structure
-- Production-oriented development practices
+| Decision | Reason | Trade-off |
+|---|---|---|
+| Single Web API project | A CRUD does not justify Clean Architecture layers | Less structure if the domain grows |
+| `DbContext` injected directly, no generic repository | EF Core already acts as Unit of Work and repository | Controllers depend on EF Core |
+| DTOs instead of binding entities | Stable API contract; prevents over-posting | Manual mapping code |
+| SQLite | Clone and run with no database server | Not representative of production databases |
+| `dotnet-ef` as a local tool | Same EF CLI version for everyone via `dotnet tool restore` | One more step on the first run |
 
 ---
 
-## Folder Structure
+## Project Structure
 
-```txt
-src/
- ├── Api
- ├── Application
- ├── Domain
- ├── Infrastructure
-
-tests/
- ├── UnitTests
- ├── IntegrationTests
+```text
+.
+├── .config/        # Local .NET tools manifest (dotnet-ef)
+├── Controllers/    # API controllers (TodoItemsController)
+├── Data/           # EF Core DbContext
+├── Dtos/           # Request/response contracts exposed by the API
+├── Migrations/     # EF Core migrations
+├── Models/         # Domain entities persisted by EF Core
+├── Properties/     # Launch profiles (ports, environment)
+└── Program.cs      # Service registration and request pipeline
 ```
 
 ---
 
-## How to Run
+## Getting Started
 
-### Requirements
+### Prerequisites
 
-- .NET 8 SDK
-- SQL Server or PostgreSQL
-- Docker (optional)
+- [.NET SDK 8.0+](https://dotnet.microsoft.com/download)
 
-### Running Locally
+### Running
 
 ```bash
-# Clone repository
 git clone https://github.com/jvitorsoaress/aspnetcore-web-api.git
-
-# Navigate to project
 cd aspnetcore-web-api
-
-# Restore dependencies
 dotnet restore
-
-# Apply migrations
-dotnet ef database update
-
-# Run application
+dotnet tool restore         # installs dotnet-ef from .config/dotnet-tools.json
+dotnet ef database update   # creates app.db from the migrations
 dotnet run
 ```
 
----
+The API runs at `http://localhost:5047` (or `https://localhost:7288` with the `https` profile) and Swagger UI at `http://localhost:5047/swagger`.
 
-## Environment Variables
-
-Example:
-
-```env
-ConnectionStrings__DefaultConnection=
-Jwt__Key=
-Jwt__Issuer=
-Jwt__Audience=
-```
+> The SQLite database file (`app.db`) is created in the project folder and ignored by Git. Delete it and run `dotnet ef database update` again to start from scratch.
 
 ---
 
-## Future Improvements
+## API Endpoints
 
-- Redis caching
-- Background jobs
-- Distributed tracing
-- Rate limiting
-- CI/CD pipelines
-- Kubernetes deployment
-- Full integration testing coverage
+Current endpoints (tutorial base):
+
+| Method | Endpoint | Description | Success |
+|---|---|---|---|
+| `GET` | `/api/TodoItems` | List all items | `200 OK` |
+| `GET` | `/api/TodoItems/{id}` | Get one item | `200 OK` |
+| `POST` | `/api/TodoItems` | Create an item | `201 Created` |
+| `PUT` | `/api/TodoItems/{id}` | Replace an item | `204 No Content` |
+| `DELETE` | `/api/TodoItems/{id}` | Delete an item | `204 No Content` |
+
+Unknown ids return `404 Not Found`; a `PUT` whose route id differs from the body id returns `400 Bad Request`.
 
 ---
 
-## Final Notes
+## Roadmap
 
-This project prioritizes maintainability, scalability, and clean project organization over unnecessary complexity.
+1. Domain entities `Projeto` and `Tarefa`, replacing `TodoItem`
+2. Seed data
+3. Nested routes (`/api/projetos/{id}/tarefas`), validation and `ProblemDetails`
+4. Business rules and error handling (uniqueness, restricted delete, concurrency)
+5. Paging, filtering and sorting
+6. Integration tests with `WebApplicationFactory` and final README review
 
-The architecture and practices used here reflect approaches commonly adopted in modern enterprise backend applications.
+---
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
+
+---
+
+## Author
+
+**João Vitor Soares**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/jvitorsoaress)
